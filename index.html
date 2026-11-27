@@ -518,6 +518,49 @@ body{overflow:hidden}
 .rb-portfolio.tab-3 .rb-friends-heading{font-size:18px}
 }
 
+
+.rb-portfolio.tab-3 .rb-family-friends{grid-template-rows:auto minmax(0,1.25fr) auto minmax(0,1fr) auto}
+.rb-portfolio.tab-3 .rb-shared-friends-caption{margin:0;text-align:center;color:var(--muted);font-size:clamp(11px,1.65vh,15px);line-height:1.35}
+
+.rb-portfolio.tab-3 .rb-family-friends{grid-template-rows:auto minmax(0,1.25fr) auto minmax(0,1fr)}
+.rb-portfolio.tab-3 .rb-friends-panel{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;min-height:0;padding:12px;box-sizing:border-box;border:1px solid var(--line);border-radius:0;background:var(--parent-bg);overflow:hidden}
+.rb-portfolio.tab-3 .rb-friends-row>.rb-family-window{border:0;border-radius:0;background:transparent;padding:0}
+@media(max-width:700px){.rb-portfolio.tab-3 .rb-friends-panel{padding:7px;gap:6px}}
+
+/* Wide, non-scrolling Personal Information board. */
+.rb-portfolio.tab-1 .rb-main{inset:120px 2% 68px!important;padding:0!important;overflow:hidden!important;display:block!important}
+.rb-portfolio.tab-1 #rb-sec,.rb-portfolio .rb-info-wide{width:100%;height:100%;min-height:0;max-width:none}
+.rb-portfolio .rb-info-board{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto 1fr;gap:10px;height:100%;min-height:0;color:var(--fg)}
+.rb-portfolio .rb-info-panel{min-width:0;min-height:0;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--topic-bg);overflow:hidden}
+.rb-portfolio .rb-info-panel h2{font-size:clamp(14px,1.15vw,21px);font-weight:600;line-height:1.2;margin:0 0 5px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.rb-portfolio .rb-info-panel dl{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;margin:0}
+.rb-portfolio .rb-info-row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding:5px 0;min-width:0}
+.rb-portfolio .rb-info-row dt{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.rb-portfolio .rb-info-row dd{margin:0;font-size:clamp(11px,.9vw,16px);line-height:1.35;overflow-wrap:anywhere}
+.rb-portfolio .rb-info-culture{grid-column:2;grid-row:1}
+.rb-portfolio .rb-info-academic{grid-column:1;grid-row:2}
+.rb-portfolio .rb-info-contact{grid-column:2;grid-row:2 / 4}
+.rb-portfolio .rb-info-interests{grid-column:1;grid-row:3}
+.rb-portfolio .rb-info-culture dl,.rb-portfolio .rb-info-contact dl{grid-template-columns:1fr}
+@media(max-height:760px){.rb-portfolio .rb-info-panel{padding:8px 12px}.rb-portfolio .rb-info-row{padding:3px 0}.rb-portfolio .rb-info-row dd{font-size:12px}.rb-portfolio .rb-info-panel h2{font-size:16px}}
+@media(max-width:800px){.rb-portfolio.tab-1 .rb-main{inset:120px 2% 60px!important}.rb-portfolio .rb-info-board{gap:6px;grid-template-columns:1.7fr 1fr}.rb-portfolio .rb-info-panel{padding:6px}.rb-portfolio .rb-info-panel dl{column-gap:8px}.rb-portfolio .rb-info-row{grid-template-columns:1fr;gap:1px;padding:3px 0}.rb-portfolio .rb-info-row dt{font-size:7px}.rb-portfolio .rb-info-row dd{font-size:9px}.rb-portfolio .rb-info-panel h2{font-size:12px}}
+
+
+/* Larger profile text with compact horizontal spacing. */
+.rb-portfolio .rb-info-board{grid-template-columns:2.25fr 1fr;gap:10px}
+.rb-portfolio .rb-info-panel h2{font-size:21px}
+.rb-portfolio .rb-info-row{grid-template-columns:108px minmax(0,1fr);padding:4px 0;gap:9px}
+.rb-portfolio .rb-info-row dt{font-size:11px;letter-spacing:.035em}
+.rb-portfolio .rb-info-row dd{font-size:16px;line-height:1.25}
+.rb-portfolio .rb-info-interests .rb-info-row dd{font-size:14px}
+.rb-portfolio .rb-info-interests .rb-info-row{padding:3px 0}
+.rb-portfolio .rb-info-panel dl{column-gap:16px}
+.rb-portfolio .rb-about-card,.rb-portfolio .rb-topic{backdrop-filter:none;-webkit-backdrop-filter:none}
+.rb-portfolio .rb-nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rb-portfolio .rb-info-panel{contain:layout paint}
+@media(max-height:800px){.rb-portfolio.tab-1 .rb-main{inset:108px 2% 58px!important}.rb-portfolio .rb-info-panel{padding:7px 12px}.rb-portfolio .rb-info-panel h2{font-size:18px;margin-bottom:3px;padding-bottom:4px}.rb-portfolio .rb-info-row{padding:3px 0}.rb-portfolio .rb-info-row dd{font-size:14px}.rb-portfolio .rb-info-interests .rb-info-row dd{font-size:13px}.rb-portfolio .rb-info-interests .rb-info-row{padding:2px 0}.rb-portfolio .rb-info-row dt{font-size:10px}}
+@media(max-width:800px){.rb-portfolio .rb-info-row{grid-template-columns:1fr;gap:1px}.rb-portfolio .rb-info-row dd,.rb-portfolio .rb-info-interests .rb-info-row dd{font-size:11px}.rb-portfolio .rb-info-row dt{font-size:8px}.rb-portfolio .rb-info-panel h2{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -570,7 +613,7 @@ body{overflow:hidden}
   };
   /* ===================================================================== */
 
-  var chapters = ["Home", "Personal Information", "Achievements and Education", "Family and Friends"];
+  var chapters = ["Home", "Personal Information", "Achievements", "Family and Friends"];
   var topics = ["Personal Information", "Past", "Present", "Future"];
   var EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -719,7 +762,7 @@ body{overflow:hidden}
   }
 
   function tabInfo() {
-    return "<div class=\"rb-information-full rb-about\">\n  <header class=\"rb-about-heading\">\n    <p class=\"rb-label\">02 / THE PERSON BEHIND THE PIXELS</p>\n    <h1>Developer Profile<span>.</span></h1>\n  </header>\n  <div class=\"rb-about-grid\">\n    <article class=\"rb-about-card rb-about-identity\">\n      <p class=\"rb-about-eyebrow\">FULL NAME</p>\n      <h2>Robert M. Basbas Jr.</h2>\n      <div class=\"rb-about-location\"><span class=\"rb-about-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/></svg></span><div><span class=\"rb-about-label\">BASED IN</span><p>Baguio City, Benguet, Philippines</p></div></div>\n      <div class=\"rb-profile-nationality\"><span class=\"rb-about-label\">NATIONALITY &amp; LANGUAGES</span><p>Filipino | English, Tagalog</p></div><div class=\"rb-personal-details\"><p><span class=\"rb-about-label\">Civil Status:</span> Single</p><p><span class=\"rb-about-label\">Height:</span> 5′8″ Ft</p><p><span class=\"rb-about-label\">Weight:</span> 70 Kg</p></div><div class=\"rb-about-contact\">\n        <a href=\"mailto:robertbasbas89@gmail.com\" class=\"rb-about-contact-row\"><span class=\"rb-about-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"m3 7 9 6 9-6\"/></svg></span><span><span class=\"rb-about-label\">EMAIL</span><span class=\"rb-about-value\">robertbasbas89@gmail.com</span></span></a>\n        <a href=\"tel:09224788255\" class=\"rb-about-contact-row\"><span class=\"rb-about-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a15 15 0 0 1-7-7l2-2-2-5Z\"/></svg></span><span><span class=\"rb-about-label\">PHONE</span><span class=\"rb-about-value\">09224788255</span></span></a>\n      </div><div class=\"rb-profile-extra\"><h3>Tech &amp; Career Goals</h3><p>Focused on web development, software engineering, and automation.</p><h3>Personal Interests</h3><p>Gaming, hardware building, and digital web and graphic design.</p></div>\n    </article>\n    <article class=\"rb-about-card rb-about-skills\"><p class=\"rb-about-eyebrow\">MY TOOLKIT</p><section class=\"rb-profile-group\"><h3>Programming Languages</h3><ul class=\"rb-about-tags\"><li>Python</li><li>Java</li><li>HTML</li></ul></section><section class=\"rb-profile-group\"><h3>Hardware &amp; Circuit Design</h3><ul class=\"rb-about-tags\"><li>Logic Gate Decoding</li><li>7-Segment Hexadecimal Decoders</li><li>CircuitVerse Simulation</li></ul></section><section class=\"rb-profile-group\"><h3>Tools &amp; Platforms</h3><ul class=\"rb-about-tags\"><li>VS Code</li><li>Git &amp; GitHub</li><li>Canva</li></ul></section><section class=\"rb-profile-group\"><h3>Soft &amp; Professional Skills</h3><ul class=\"rb-about-tags\"><li>Problem-solving</li><li>Adaptability</li><li>Logical Thinking</li><li>Task Management</li></ul></section><section class=\"rb-profile-group\"><h3>School Profile</h3><ul class=\"rb-about-tags\"><li>University: University of the Cordilleras</li><li>Major: Bachelor of Science in Information Technology (BSIT) Web Development</li></ul></section></article>\n  </div>\n</div>";
+    return "<div class=\"rb-information-full rb-info-wide\"><div class=\"rb-info-board\"><section class=\"rb-info-panel rb-info-personal\"><h2>Personal Details</h2><dl><div class=\"rb-info-row\"><dt>Name</dt><dd>Robert M. Basbas Jr.</dd></div><div class=\"rb-info-row\"><dt>Gender</dt><dd>Male</dd></div><div class=\"rb-info-row\"><dt>Civil Status</dt><dd>Single</dd></div><div class=\"rb-info-row\"><dt>Birthday</dt><dd>November 4, 2007</dd></div><div class=\"rb-info-row\"><dt>Height</dt><dd>5′8″ Ft</dd></div><div class=\"rb-info-row\"><dt>Weight</dt><dd>70 Kg</dd></div><div class=\"rb-info-row\"><dt>Blood Type</dt><dd>O+</dd></div><div class=\"rb-info-row\"><dt>Eye Color</dt><dd>Brown</dd></div><div class=\"rb-info-row\"><dt>Hair Color</dt><dd>Black</dd></div><div class=\"rb-info-row\"><dt>Zodiac Sign</dt><dd>Scorpio</dd></div><div class=\"rb-info-row\"><dt>Shoe Size</dt><dd>43 EU</dd></div><div class=\"rb-info-row\"><dt>Skin Color</dt><dd>Light Brown</dd></div></dl></section><section class=\"rb-info-panel rb-info-culture\"><h2>Cultural Background</h2><dl><div class=\"rb-info-row\"><dt>Nationality</dt><dd>Filipino</dd></div><div class=\"rb-info-row\"><dt>Ethnicity</dt><dd>Tagalog</dd></div><div class=\"rb-info-row\"><dt>Race</dt><dd>Asian</dd></div><div class=\"rb-info-row\"><dt>Religion</dt><dd>Christian</dd></div><div class=\"rb-info-row\"><dt>Languages</dt><dd>English, Tagalog</dd></div></dl></section><section class=\"rb-info-panel rb-info-academic\"><h2>Academic Information</h2><dl><div class=\"rb-info-row\"><dt>Program</dt><dd>Bachelor of Science in Information Technology (BSIT), Web Development</dd></div><div class=\"rb-info-row\"><dt>School</dt><dd>University of the Cordilleras</dd></div><div class=\"rb-info-row\"><dt>Year Level</dt><dd>1st Year (Freshman)</dd></div><div class=\"rb-info-row\"><dt>Student Status</dt><dd>Regular Student</dd></div><div class=\"rb-info-row\"><dt>Expected Graduation</dt><dd>2029</dd></div><div class=\"rb-info-row\"><dt>Relevant Coursework</dt><dd>Computing Fundamentals, Introduction to Computer Programming, Human-Computer Interaction (HCI)</dd></div></dl></section><section class=\"rb-info-panel rb-info-contact\"><h2>Contact Information</h2><dl><div class=\"rb-info-row\"><dt>Address</dt><dd>Cayanga, San Fabian, Pangasinan</dd></div><div class=\"rb-info-row\"><dt>Currently Living</dt><dd>Aurora Hill, Baguio, Benguet</dd></div><div class=\"rb-info-row\"><dt>Based In</dt><dd>Baguio City, Benguet, Philippines</dd></div><div class=\"rb-info-row\"><dt>Email</dt><dd>robertbasbas89@gmail.com</dd></div><div class=\"rb-info-row\"><dt>Phone</dt><dd>09224788255</dd></div></dl></section><section class=\"rb-info-panel rb-info-interests\"><h2>Interests &amp; Skills</h2><dl><div class=\"rb-info-row\"><dt>Interests</dt><dd>Gaming, hardware building, digital web and graphic design</dd></div><div class=\"rb-info-row\"><dt>Programming</dt><dd>Python, Java, HTML</dd></div><div class=\"rb-info-row\"><dt>Favorite Food</dt><dd>Sisig and fried chicken</dd></div><div class=\"rb-info-row\"><dt>Favorite Color</dt><dd>Black, white, and blue</dd></div><div class=\"rb-info-row\"><dt>Favorite Movie</dt><dd>Avengers: Endgame and Spider-Man: No Way Home</dd></div><div class=\"rb-info-row\"><dt>Favorite Show</dt><dd>One Piece and Money Heist</dd></div><div class=\"rb-info-row\"><dt>Favorite Song</dt><dd>earrings, Matilda</dd></div><div class=\"rb-info-row\"><dt>Tools</dt><dd>VS Code, Git &amp; GitHub, Canva</dd></div><div class=\"rb-info-row\"><dt>Hardware</dt><dd>Logic Gate Decoding, 7-Segment Hexadecimal Decoders, CircuitVerse Simulation</dd></div><div class=\"rb-info-row\"><dt>Soft Skills</dt><dd>Problem-solving, Adaptability, Logical Thinking, Task Management</dd></div><div class=\"rb-info-row\"><dt>Career Goals</dt><dd>Web development, software engineering, and automation</dd></div></dl></section></div></div>";
   }
 
   function renderTopic() { sync(); }
@@ -771,7 +814,7 @@ body{overflow:hidden}
       { image: CONFIG.father, label: "Dad", message: CONFIG.dadMessage },
       { image: "https://framerusercontent.com/images/oiLsVgUolsTmLeziNcuGqGFWLE.png?width=2048&height=1434&kb=2412", label: "Siblings", message: "Same roots, endless memories, and unconditional love." }
     ];
-    var friends = [{"image":"https://framerusercontent.com/images/mAXa4PQIhm69BGWDX9i8ER9bOc.png?width=2048&height=1535&kb=1823","label":"Friend 1","message":"Same humor, shared chaos, and endless laughs."},{"image":"https://framerusercontent.com/images/8AwGL0Q6dlHwLqNahTXnrUn851s.png?width=2048&height=1535&kb=3199","label":"Friend 2","message":"Good vibes, real talk, and endless support."},{"image":"https://framerusercontent.com/images/QfD0OH7yPrFqE8zmeiig7pWnjk.png?width=2048&height=1535&kb=3846","label":"Friend 3","message":"Always turning ordinary moments into core memories."},{"image":"https://framerusercontent.com/images/5MjGBYllWZN0ODVn2EMu8q0nJR8.png?width=1600&height=1200&kb=1625","label":"Friend 4","message":"Unfiltered laughs and loyalty that never fades."}];
+    var friends = [{"image":"https://framerusercontent.com/images/mAXa4PQIhm69BGWDX9i8ER9bOc.png?width=2048&height=1535&kb=1823","label":"Friend 1","message":""},{"image":"https://framerusercontent.com/images/8AwGL0Q6dlHwLqNahTXnrUn851s.png?width=2048&height=1535&kb=3199","label":"Friend 2","message":""},{"image":"https://framerusercontent.com/images/QfD0OH7yPrFqE8zmeiig7pWnjk.png?width=2048&height=1535&kb=3846","label":"Friend 3","message":""},{"image":"https://framerusercontent.com/images/5MjGBYllWZN0ODVn2EMu8q0nJR8.png?width=1600&height=1200&kb=1625","label":"Friend 4","message":""}];
     function windowCard(person) {
       return '<article class="rb-family-window">' +
         '<h3>' + esc(person.label) + '</h3>' +
@@ -783,7 +826,8 @@ body{overflow:hidden}
       '<h2 class="rb-friends-heading rb-family-heading">Family</h2>' +
       '<div class="rb-family-row" aria-label="Family">' + family.map(windowCard).join("") + '</div>' +
       '<h2 class="rb-friends-heading">Friends</h2>' +
-      '<div class="rb-friends-row" aria-label="Friends">' + friends.map(windowCard).join("") + '</div>' +
+      '<div class="rb-friends-panel"><div class="rb-friends-row" aria-label="Friends">' + friends.map(windowCard).join("") + '</div>' +
+      '<p class="rb-shared-friends-caption">Same humor, shared chaos, and endless laughs.</p></div>' +
     '</section>';
   }
 
@@ -1049,7 +1093,7 @@ body{overflow:hidden}
       var nextW = Math.max(1, r.width), nextH = Math.max(1, r.height);
       if (nextW === w && nextH === h) return;
       w = nextW; h = nextH;
-      var d = Math.min(window.devicePixelRatio || 1, 1.25);
+      var d = Math.min(window.devicePixelRatio || 1, 1);
       el.width = Math.round(w * d);
       el.height = Math.round(h * d);
       ctx.setTransform(d, 0, 0, d, 0, 0);
@@ -1096,7 +1140,7 @@ body{overflow:hidden}
         if (!tail || Math.hypot(mx - tail.x, my - tail.y) > .65) {
           goldTrail.push({ x: mx, y: my, age: 0 });
         }
-        if (goldTrail.length > 160) goldTrail.shift();
+        if (goldTrail.length > 70) goldTrail.shift();
         ctx.save();
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
@@ -1109,7 +1153,7 @@ body{overflow:hidden}
           ctx.strokeStyle = dark ? "rgba(228,189,88," + fade * .8 + ")" : "rgba(168,119,29," + fade * .8 + ")";
           ctx.lineWidth = .3 + fade * 2.5;
           ctx.shadowColor = "rgba(224,181,66," + fade * .5 + ")";
-          ctx.shadowBlur = 8;
+          ctx.shadowBlur = 0;
           ctx.stroke();
         }
         ctx.restore();
@@ -1120,7 +1164,7 @@ body{overflow:hidden}
       glow.addColorStop(1, "rgba(180,186,196,0)");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
-      for (var j = 0; j < 18; j++) {
+      for (var j = 0; j < 12; j++) {
         ctx.beginPath();
         for (var k = 0; k <= 60; k++) {
           var x = w * (0.32 + (k / 60) * 0.87);
